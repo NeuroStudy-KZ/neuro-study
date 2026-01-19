@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroStudy | Нейро-Шпаргалка</title>
+    <script src="https://cdn.tailwindcss.com"></script> <style>
+        .card:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">NeuroStudy 🧠</h1>
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <a href="#" class="hover:text-indigo-600">Предметы</a>
+                <a href="#" class="hover:text-indigo-600">ОГЭ/ЕГЭ</a>
+                <a href="#" class="hover:text-indigo-600">Рандомная тема</a>
+            </nav>
+            <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Войти</button>
+        </div>
+    </header>
+
+    <section class="py-16 bg-indigo-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6">Сложные темы — простыми словами</h2>
+            <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">Нейросеть пересказала все учебники за тебя. Найди нужную тему и подготовься к уроку за 2 минуты.</p>
+            <div class="relative max-w-xl mx-auto">
+                <input type="text" placeholder="Напр: Фотосинтез или Теорема Пифагора..." class="w-full p-4 rounded-full border-2 border-indigo-200 focus:border-indigo-500 outline-none shadow-lg">
+                <button class="absolute right-2 top-2 bg-indigo-600 text-white px-6 py-2 rounded-full">Поиск</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 container mx-auto px-4">
+        <h3 class="text-2xl font-bold mb-8">Выбери предмет:</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+           <a href="chemistry.html" class="block card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-indigo-500 transition-all">
+    <span class="text-4xl mb-4 block">🧪</span>
+    <h4 class="font-bold">Химия</h4>
+    <p class="text-sm text-slate-500">120 тем</p>
+</a>
+           <a href="geometry.html" class="block card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-indigo-500 transition-all">
+    <span class="text-4xl mb-4 block">📐</span>
+    <h4 class="font-bold">Геометрия</h4>
+    <p class="text-sm text-slate-500">85 тем</p>
+</a>
+         <a href="literature.html" class="block card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-indigo-500 transition-all">
+    <span class="text-4xl mb-4 block">📚</span>
+    <h4 class="font-bold">Литература</h4>
+    <p class="text-sm text-slate-500">200+ кратких</p>
+</a>
+          <a href="history.html" class="block card bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center cursor-pointer hover:border-indigo-500 transition-all">
+    <span class="text-4xl mb-4 block">🌍</span>
+    <h4 class="font-bold">История</h4>
+    <p class="text-sm text-slate-500">150 дат</p>
+</a>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-indigo-900 text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-2/3">
+                    <span class="bg-indigo-500 text-xs font-bold uppercase px-3 py-1 rounded-full mb-4 inline-block">Тема дня</span>
+                    <h3 class="text-3xl font-bold mb-4">Вторая мировая война: Ключевые даты</h3>
+                    <p class="text-indigo-200 mb-6">Мы собрали все важные события на одном таймлайне, чтобы ты не путался в датах на контрольной.</p>
+                    <button class="bg-white text-indigo-900 font-bold px-8 py-3 rounded-xl hover:bg-slate-100 transition">Изучить тему</button>
+                </div>
+                <div class="mt-8 md:mt-0">
+                    <div class="text-6xl opacity-50">📜</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-slate-400 text-sm">
+        <p>© 2026 NeuroStudy. Сделано для помощи школьникам.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История: Вторая мировая | NeuroStudy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center">
+            <a href="index.html" class="text-indigo-600 font-bold mr-8">← Назад</a>
+            <h1 class="text-xl font-bold">Нейро-Шпаргалка: История</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 max-w-3xl">
+        <div class="mb-12">
+            <span class="text-indigo-600 font-semibold tracking-wide uppercase text-sm">Тема: 20-й век</span>
+            <h2 class="text-4xl font-extrabold mt-2 mb-4">Вторая мировая война 🌍</h2>
+            <p class="text-slate-600 text-lg">Самый масштабный конфликт в истории человечества (1939–1945).</p>
+        </div>
+
+        <div class="bg-indigo-600 text-white p-8 rounded-3xl mb-8 shadow-xl">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <span class="mr-2">💡</span> Объяснение на пальцах
+            </h3>
+            <p class="leading-relaxed opacity-90">
+                Представь, что мир — это большая площадка, где несколько стран (Германия, Япония, Италия) решили силой перестроить всё под себя. Другие страны (СССР, США, Англия и др.) объединились, чтобы их остановить. Всё это длилось 6 лет и полностью изменило границы и правила жизни на планете.
+            </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 mb-8">
+            <h3 class="text-2xl font-bold mb-6">Важные даты (учи обязательно):</h3>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 text-indigo-600 font-bold p-2 rounded mr-4">1 сент 1939</div>
+                    <p class="pt-1">Нападение Германии на Польшу. Начало войны.</p>
+                </div>
+                <div class="flex items-start border-t pt-4">
+                    <div class="bg-indigo-100 text-indigo-600 font-bold p-2 rounded mr-4">22 июня 1941</div>
+                    <p class="pt-1">Начало Великой Отечественной войны (нападение на СССР).</p>
+                </div>
+                <div class="flex items-start border-t pt-4">
+                    <div class="bg-indigo-100 text-indigo-600 font-bold p-2 rounded mr-4">9 мая 1945</div>
+                    <p class="pt-1">Победа над Германией.</p>
+                </div>
+                <div class="flex items-start border-t pt-4">
+                    <div class="bg-indigo-100 text-indigo-600 font-bold p-2 rounded mr-4">2 сент 1945</div>
+                    <p class="pt-1">Капитуляция Японии. Конец Второй мировой.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                <h4 class="font-bold text-emerald-700 mb-2">Антигитлеровская коалиция</h4>
+                <p class="text-sm text-emerald-600">СССР, США, Великобритания, Франция (основные).</p>
+            </div>
+            <div class="p-6 bg-rose-50 border border-rose-100 rounded-2xl">
+                <h4 class="font-bold text-rose-700 mb-2">Блок «Оси»</h4>
+                <p class="text-sm text-rose-600">Германия, Италия, Япония.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 text-center">
+        <button onclick="window.print()" class="bg-slate-800 text-white px-6 py-3 rounded-full hover:bg-black transition">
+            🖨️ Печатать шпаргалку
+        </button>
+<div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 mt-8">
+    <h3 class="text-2xl font-bold mb-6">Проверь себя (мини-тест):</h3>
+    <p class="mb-4 text-slate-700 font-medium">Когда официально закончилась Вторая мировая война?</p>
+    
+    <div id="quiz-container" class="space-y-3">
+        <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+            9 мая 1945
+        </button>
+        <button onclick="checkAnswer(this, true)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+            2 сентября 1945
+        </button>
+        <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+            1 сентября 1939
+        </button>
+    </div>
+
+    <p id="result-message" class="mt-6 font-bold text-center hidden p-4 rounded-xl transition-all"></p>
+</div>
+
+<script>
+    function checkAnswer(selectedButton, isCorrect) {
+        const message = document.getElementById('result-message');
+        const container = document.getElementById('quiz-container');
+        const allButtons = container.querySelectorAll('button');
+
+        allButtons.forEach(btn => {
+            btn.classList.remove('bg-emerald-500', 'bg-rose-500', 'text-white', 'border-emerald-500', 'border-rose-500');
+            btn.classList.add('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+        });
+
+        message.classList.remove('hidden');
+        
+        if (isCorrect) {
+            selectedButton.classList.remove('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+            selectedButton.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+            
+            message.innerText = "✅ Правильно! Именно капитуляция Японии поставила точку в войне.";
+            message.className = "mt-6 font-bold text-center p-4 rounded-xl bg-emerald-50 text-emerald-700";
+        } else {
+            selectedButton.classList.remove('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+            selectedButton.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+            
+            message.innerText = "❌ Не совсем. Это была другая важная дата. Попробуй еще раз!";
+            message.className = "mt-6 font-bold text-center p-4 rounded-xl bg-rose-50 text-rose-700";
+        }
+    }
+</script>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по химии: Все уровни | NeuroStudy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .level-badge { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; font-weight: bold; text-transform: uppercase; }
+        .level-a { background: #dcfce7; color: #166534; }
+        .level-b { background: #fef9c3; color: #854d0e; }
+        .level-c { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="chemistry.html" class="text-indigo-600 font-bold">← Назад к теории</a>
+            <div id="score-counter" class="font-bold text-indigo-600">Баллы: 0</div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 max-w-2xl">
+        <h2 class="text-3xl font-extrabold mb-8 text-center">Тренажёр по Химии</h2>
+        
+        <div id="quiz-wrapper" class="space-y-10"></div>
+
+        <div id="final-result" class="hidden mt-12 p-8 bg-indigo-600 text-white rounded-3xl text-center">
+            <h3 class="text-2xl font-bold mb-2">Тест завершен!</h3>
+            <p id="final-score-text" class="text-xl opacity-90"></p>
+            <button onclick="location.reload()" class="mt-4 bg-white text-indigo-600 px-6 py-2 rounded-full font-bold">Пройти еще раз</button>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            { level: 'a', q: 'Химический символ Кислорода?', a: ['O', 'K', 'Ox'], c: 0 },
+            { level: 'a', q: 'Чему равен порядковый номер Водорода?', a: ['1', '2', '0'], c: 0 },
+            { level: 'a', q: 'Газ, поддерживающий горение?', a: ['Азот', 'Кислород', 'Углекислый газ'], c: 1 },
+            { level: 'a', q: 'Самый легкий газ?', a: ['Гелий', 'Водород', 'Метан'], c: 1 },
+            { level: 'a', q: 'Формула поваренной соли?', a: ['NaCl', 'HCl', 'NaOH'], c: 0 },
+            { level: 'a', q: 'Валентность Кислорода почти всегда равна...', a: ['I', 'II', 'IV'], c: 1 },
+            { level: 'a', q: 'Что находится в центре атома?', a: ['Электрон', 'Ядро', 'Орбиталь'], c: 1 },
+            { level: 'a', q: 'Какая частица имеет отрицательный заряд?', a: ['Протон', 'Нейтрон', 'Электрон'], c: 2 },
+            { level: 'a', q: 'Формула серной кислоты?', a: ['H2SO4', 'HNO3', 'H2CO3'], c: 0 },
+            { level: 'a', q: 'К металлам относится...', a: ['Сера', 'Железо', 'Фосфор'], c: 1 },
+            { level: 'a', q: 'Символ Золота в таблице?', a: ['Ag', 'Gd', 'Au'], c: 2 },
+            { level: 'a', q: 'Процесс разрушения металлов под влиянием среды?', a: ['Эрозия', 'Коррозия', 'Диффузия'], c: 1 },
+            { level: 'a', q: 'Сколько групп в таблице Менделеева?', a: ['8', '10', '18'], c: 0 },
+            { level: 'a', q: 'Вещества из атомов одного вида?', a: ['Сложные', 'Простые', 'Смеси'], c: 1 },
+            { level: 'a', q: 'Что такое H2O?', a: ['Перекись', 'Вода', 'Кислота'], c: 1 },
+            { level: 'b', q: 'Тип связи в молекуле NaCl?', a: ['Ковалентная', 'Ионная', 'Металлическая'], c: 1 },
+            { level: 'b', q: 'Какое значение pH у нейтральной среды?', a: ['0', '7', '14'], c: 1 },
+            { level: 'b', q: 'Аллотропная модификация углерода?', a: ['Графит', 'Бронза', 'Сталь'], c: 0 },
+            { level: 'b', q: 'Число Авогадро равно...', a: ['6.02*10^23', '3.14', '9.8'], c: 0 },
+            { level: 'b', q: 'Газ с запахом тухлых яиц?', a: ['NH3', 'H2S', 'CO2'], c: 1 },
+            { level: 'b', q: 'Реакция между кислотой и щелочью?', a: ['Замещение', 'Нейтрализация', 'Разложение'], c: 1 },
+            { level: 'b', q: 'Органическая химия изучает соединения...', a: ['Азота', 'Кремния', 'Углерода'], c: 2 },
+            { level: 'b', q: 'Лакмус в кислой среде становится...', a: ['Синим', 'Красным', 'Желтым'], c: 1 },
+            { level: 'b', q: 'Степень окисления фтора всегда...', a: ['+1', '0', '-1'], c: 2 },
+            { level: 'b', q: 'Сплав меди и цинка?', a: ['Латунь', 'Бронза', 'Чугун'], c: 0 },
+            { level: 'c', q: 'Как называется форма p-орбитали?', a: ['Сфера', 'Гантель', 'Тор'], c: 1 },
+            { level: 'c', q: 'Какое из веществ является амфотерным?', a: ['NaOH', 'Al(OH)3', 'H2SO4'], c: 1 },
+            { level: 'c', q: 'Изомеры имеют...', a: ['Разный состав', 'Одинаковую структуру', 'Разную структуру'], c: 2 },
+            { level: 'c', q: 'Сколько электронов на внешнем слое у инертных газов?', a: ['2', '6', '8'], c: 2 },
+            { level: 'c', q: 'Что увеличивает скорость реакции, не расходуясь?', a: ['Ингибитор', 'Катализатор', 'Реагент'], c: 1 }
+        ];
+
+        let totalScore = 0;
+        const wrapper = document.getElementById('quiz-wrapper');
+
+        function renderQuiz() {
+            questions.forEach((item, index) => {
+                const qDiv = document.createElement('div');
+                qDiv.className = "bg-white p-6 rounded-2xl shadow-sm border border-slate-200";
+                qDiv.innerHTML = `
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="level-badge level-${item.level}">Уровень ${item.level.toUpperCase()}</span>
+                        <span class="text-slate-400 text-sm">Вопрос ${index + 1}</span>
+                    </div>
+                    <p class="font-bold text-lg mb-4">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.a.map((opt, i) => `
+                            <button onclick="checkAnswer(this, ${i === item.c})" class="w-full text-left p-3 rounded-xl border border-slate-100 hover:bg-slate-50 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                wrapper.appendChild(qDiv);
+            });
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                totalScore++;
+            } else {
+                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+            }
+
+            document.getElementById('score-counter').innerText = `Баллы: ${totalScore}`;
+            
+            const answeredCount = document.querySelectorAll('button:disabled').length / 3;
+            if (answeredCount === questions.length) {
+                showFinal();
+            }
+        }
+
+        function showFinal() {
+            document.getElementById('final-result').classList.remove('hidden');
+            document.getElementById('final-score-text').innerText = `Твой результат: ${totalScore} из ${questions.length} правильных ответов.`;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>

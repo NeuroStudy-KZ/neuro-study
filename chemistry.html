@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Химия: Основы | NeuroStudy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex items-center">
+            <a href="index.html" class="text-indigo-600 font-bold mr-8">← Назад</a>
+            <h1 class="text-xl font-bold">Нейро-Шпаргалка: Химия</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 max-w-3xl">
+        <div class="mb-12">
+            <span class="text-indigo-600 font-semibold tracking-wide uppercase text-sm">Раздел: Общая химия</span>
+            <h2 class="text-4xl font-extrabold mt-2 mb-4">Основные элементы 🧪</h2>
+            <p class="text-slate-600 text-lg">Всё, из чего состоит мир, описано здесь.</p>
+        </div>
+
+        <div class="bg-indigo-600 text-white p-8 rounded-3xl mb-8 shadow-xl">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <span class="mr-2">💡</span> Объяснение на пальцах
+            </h3>
+            <p class="leading-relaxed opacity-90">
+                Представь, что всё вокруг — это конструктор LEGO. Атомы — это детали. Химия изучает, как эти детали соединяются друг с другом, почему одни «липнут» крепко, а другие вообще не хотят быть вместе.
+            </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 mb-8">
+            <h3 class="text-2xl font-bold mb-6">Топ-4 элемента для зачетов:</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 border rounded-xl bg-slate-50">
+                    <div class="text-2xl font-bold text-indigo-600">H</div>
+                    <div class="font-bold">Водород</div>
+                    <div class="text-sm text-slate-500">Самый легкий газ</div>
+                </div>
+                <div class="p-4 border rounded-xl bg-slate-50">
+                    <div class="text-2xl font-bold text-indigo-600">O</div>
+                    <div class="font-bold">Кислород</div>
+                    <div class="text-sm text-slate-500">Нужен для дыхания</div>
+                </div>
+                <div class="p-4 border rounded-xl bg-slate-50">
+                    <div class="text-2xl font-bold text-indigo-600">C</div>
+                    <div class="font-bold">Углерод</div>
+                    <div class="text-sm text-slate-500">Основа жизни</div>
+                </div>
+                <div class="p-4 border rounded-xl bg-slate-50">
+                    <div class="text-2xl font-bold text-indigo-600">Fe</div>
+                    <div class="font-bold">Железо</div>
+                    <div class="text-sm text-slate-500">Металл в твоей крови</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 mt-8">
+            <h3 class="text-2xl font-bold mb-6">Проверь себя (мини-тест):</h3>
+            <p class="mb-4 text-slate-700 font-medium">Как правильно пишется формула воды?</p>
+            
+            <div id="quiz-container" class="space-y-3">
+                <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+                    HO2
+                </button>
+                <button onclick="checkAnswer(this, true)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+                    H2O
+                </button>
+                <button onclick="checkAnswer(this, false)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-all outline-none">
+                    OH
+                </button>
+            </div>
+
+            <p id="result-message" class="mt-6 font-bold text-center hidden p-4 rounded-xl transition-all"></p>
+        </div>
+<div class="mt-12 text-center">
+    <p class="text-slate-500 mb-4 font-medium">Готов к серьезному испытанию?</p>
+    <a href="chemistry-test.html" class="inline-block bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold shadow-lg hover:bg-indigo-700 transition">
+        🚀 Пройти полный тест (30 вопросов)
+    </a>
+</div>
+    </main>
+
+    <script>
+        function checkAnswer(selectedButton, isCorrect) {
+            const message = document.getElementById('result-message');
+            const container = document.getElementById('quiz-container');
+            const allButtons = container.querySelectorAll('button');
+
+            allButtons.forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'bg-rose-500', 'text-white', 'border-emerald-500', 'border-rose-500');
+                btn.classList.add('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+            });
+
+            message.classList.remove('hidden');
+            
+            if (isCorrect) {
+                selectedButton.classList.remove('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+                selectedButton.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+                message.innerText = "✅ Верно! Две молекулы водорода и одна кислорода.";
+                message.className = "mt-6 font-bold text-center p-4 rounded-xl bg-emerald-50 text-emerald-700";
+            } else {
+                selectedButton.classList.remove('border-slate-200', 'hover:bg-slate-50', 'text-slate-900');
+                selectedButton.classList.add('bg-rose-500', 'text-white', 'border-rose-500');
+                message.innerText = "❌ Ошибка. Вспомни школьную программу!";
+                message.className = "mt-6 font-bold text-center p-4 rounded-xl bg-rose-50 text-rose-700";
+            }
+        }
+    </script>
+
+</body>
+</html>
